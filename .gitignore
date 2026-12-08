@@ -1,6 +1,7 @@
 # secrets and local data - never commit
 .env
 data/
+results/
 *.db
 *.db-wal
 *.db-shm

@@ -1,1 +1,713 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Bull Machines - Online Assessment</title><style>:root{--red:#c8102e;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f5f6f8;--ok:#15803d;--warn:#b45309;--blue:#1d4ed8}*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}header{background:#111827;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;position:sticky;top:0;z-index:20}header img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}header .t{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header .r{display:flex;gap:10px;align-items:center;font-size:13px}.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;background:#1f2937;padding:4px 10px;border-radius:6px}.timer.low{background:var(--red)}.vio{background:#374151;padding:4px 8px;border-radius:6px}.vio.on{background:var(--warn)}main{max-width:980px;margin:18px auto;padding:0 12px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:0 0 10px}.mut{color:var(--mut)}label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;padding:10px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:15px;font-family:inherit}input:focus,textarea:focus{outline:2px solid #fecaca;border-color:var(--red)}.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:8px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;background:var(--red);color:#fff}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.sec{background:#fff;color:var(--ink);border:1px solid #d1d5db}.btn.dark{background:#111827}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.grow{flex:1}.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}.chk input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}.msg{margin-top:12px;padding:10px 12px;border-radius:8px;display:none;font-size:14px}.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}ul.ins{margin:6px 0 0;padding-left:20px;line-height:1.7;font-size:14px}.otp{letter-spacing:10px;font-size:26px;text-align:center;font-weight:700;max-width:260px}.layout{display:grid;grid-template-columns:1fr 250px;gap:14px}.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}.qn{font-weight:700;color:var(--red)}.qtext{font-size:16px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px}.qimg{max-width:100%;max-height:340px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;display:block;margin:0 0 12px}.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;background:#fff}.opt:hover{border-color:#fca5a5}.opt.sel{border-color:var(--red);background:#fef2f2}.opt .l{width:30px;height:30px;border-radius:50%;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}.opt.sel .l{background:var(--red);border-color:var(--red);color:#fff}.opt img{max-height:120px;max-width:100%}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pal button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:8px 0;font-weight:600;cursor:pointer}.pal button.ans{background:#dcfce7;border-color:#86efac}.pal button.rev{background:#fef3c7;border-color:#fcd34d}.pal button.cur{outline:2px solid var(--red)}.leg{font-size:12px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #d1d5db}.save{font-size:12px;color:var(--mut);margin-top:10px}.ov{position:fixed;inset:0;background:rgba(17,24,39,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}.ov.on{display:flex}.ov .box{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:22px;text-align:center}.ov .box h2{margin-bottom:8px}.ov .box.w h2{color:var(--warn)}.ov .box.e h2{color:var(--red)}.hide{display:none!important}.noselect{user-select:none;-webkit-user-select:none}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;z-index:200;display:none;font-size:14px}@media(max-width:760px){.layout{grid-template-columns:1fr}.pal{grid-template-columns:repeat(8,1fr)}.pal button{padding:6px 0}header .t{display:none}header .r{margin-left:auto}.vio,.timer{white-space:nowrap}.card{padding:14px}.nav .btn{padding:9px 12px;font-size:14px}}</style></head><body class="noselect"><header><img src="data:image/png;base64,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" alt="Bull Machines"><div class="t" id="hTitle">Online Assessment</div><div class="r"><span id="hVio" class="vio hide" title="Times the test window was left"></span><span id="hTimer" class="timer hide">--:--</span></div></header><main><section id="sLogin"><div class="card"><h1 id="tName">Bull Machines Aptitude Test</h1><div class="mut">Bull Machines Pvt Ltd &middot; Engineering recruitment</div><h2 style="margin-top:16px">Instructions</h2><ul class="ins" id="insList"><li>Each email ID can take this test <b>only once</b>.</li><li>The test has <b id="iQ">25</b> questions, <b id="iM">2</b> marks each. Time: <b id="iT">25</b> minutes. No negative marking.</li><li>The timer starts as soon as your OTP is verified and does not pause.</li><li>Questions and options are shuffled for every candidate.</li><li>The test runs in full screen. <b>Do not switch tabs, open other apps or files, or leave this window.</b> Every time you leave, it is recorded. On the <b id="iV">3</b>rd time, the test is submitted automatically.</li><li>Copy, paste and right-click are disabled and logged.</li><li>Your answers are saved automatically. If the tab closes by mistake, you can re-open it with the same email ID and a new OTP within <b id="iR">10</b> minutes of starting, a maximum of <b id="iRn">2</b> times.</li><li>You will get a warning 5 minutes before the end. The test is submitted automatically when time ends.</li></ul></div><div class="card"><h2>Sign in with your email ID</h2><div id="newFields"><label for="fName">Full name</label><input id="fName" type="text" maxlength="80" autocomplete="name"></div><label for="fEmail">Email ID</label><input id="fEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@example.com"><div id="newFields2"><label for="fPhone">Mobile number (optional)</label><input id="fPhone" type="tel" maxlength="15" autocomplete="tel"><label class="chk"><input type="checkbox" id="fConsent"><span>I consent to Bull Machines Pvt Ltd processing my name, email ID, mobile number, answers and test-activity log (tab/window switches, copy-paste attempts, device and IP details) for this recruitment assessment, under the Digital Personal Data Protection Act, 2023. The data is kept as per the Bull Machines HR data retention policy, and I can ask HR to delete it.</span></label><label class="chk"><input type="checkbox" id="fRead"><span>I have read the instructions.</span></label></div><div class="row" style="margin-top:16px"><button class="btn" id="bSend">Send OTP</button><button class="btn sec" id="bHave">I already have an OTP</button></div><div class="msg" id="mLogin"></div></div></section><section id="sOtp" class="hide"><div class="card"><h2>Enter the OTP sent to <span id="oEmail"></span></h2><div class="mut" id="oMode"></div><label for="fOtp">6-digit OTP</label><input id="fOtp" class="otp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"><div class="row" style="margin-top:16px"><button class="btn" id="bVerify">Verify and start</button><button class="btn sec" id="bResend" disabled>Resend OTP</button><button class="btn sec" id="bBack">Change email</button></div><div class="msg" id="mOtp"></div></div></section><section id="sTest" class="hide"><div class="layout"><div class="card"><div class="qhead"><div><span class="qn" id="qNum">Q1</span> <span class="mut" id="qOf"></span></div><span class="mut" id="qType"></span></div><div class="qtext" id="qText"></div><img id="qImg" class="qimg hide" alt="Question figure"><div id="qOpts"></div><div class="nav"><button class="btn sec" id="bPrev">&#8592; Previous</button><button class="btn sec" id="bClear">Clear answer</button><button class="btn sec" id="bRev">Mark for review</button><span class="grow"></span><button class="btn" id="bNext">Save &amp; next &#8594;</button></div><div class="save" id="saveSt"></div></div><div class="card side"><h2>Questions</h2><div class="pal" id="pal"></div><div class="leg"><span><i style="background:#dcfce7"></i>Answered</span><span><i style="background:#fef3c7"></i>Review</span><span><i></i>Not answered</span></div><div class="mut" style="font-size:13px" id="cnt"></div><button class="btn dark" style="width:100%;margin-top:12px;justify-content:center" id="bSubmit">Submit test</button></div></div></section><section id="sDone" class="hide"><div class="card" style="text-align:center"><h1 id="dTitle">Test submitted</h1><p id="dMsg" class="mut"></p><p class="mut">You may close this window now.</p></div></section></main><div class="ov" id="ov"><div class="box" id="ovBox"><h2 id="ovT"></h2><p id="ovM"></p><div class="row" style="justify-content:center;margin-top:14px" id="ovB"></div></div></div><div class="toast" id="toast"></div><script>!function(){var e=function(e){try{var t=window[e];return t.setItem("_t","1"),t.removeItem("_t"),t}catch(e){var n={};return{getItem:function(e){return e in n?n[e]:null},setItem:function(e,t){n[e]=String(t)},removeItem:function(e){delete n[e]}}}}("localStorage"),t=location.pathname.replace(/\/[^\/]*$/,"")+"/bull-assessment-api",n=function(e){return document.getElementById(e)},i={email:"",token:"",qs:[],ans:{},rev:{},cur:0,deadline:0,off:0,warnAt:0,maxV:3,vio:0,events:[],dirty:!1,saving:!1,done:!1,lastV:0,warned:!1,started:!1,fsAsked:!1,lastSave:0};function o(e){["sLogin","sOtp","sTest","sDone"].forEach(function(t){n(t).classList.toggle("hide",t!==e)}),window.scrollTo(0,0)}function a(e,t,i){var o=n(e);o.className="msg "+(t?i?"ok":"err":""),o.textContent=t||""}function s(e){var t=n("toast");t.textContent=e,t.style.display="block",clearTimeout(s.h),s.h=setTimeout(function(){t.style.display="none"},2500)}function r(e){return fetch(t,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(e),keepalive:!!e.keepalive}).then(function(e){return e.json()})}function c(e,t,i,o){n("ovBox").className="box "+(e||""),n("ovT").textContent=t,n("ovM").textContent=i;var a=n("ovB");a.innerHTML="",(o||[]).forEach(function(e){var t=document.createElement("button");t.className="btn"+(e.sec?" sec":""),t.textContent=e.t,t.onclick=e.f,a.appendChild(t)}),n("ov").classList.add("on")}function u(){n("ov").classList.remove("on")}r({action:"config"}).then(function(e){e&&e.ok&&(n("tName").textContent=e.test_name,document.title=e.test_name+" - Bull Machines",n("iQ").textContent=e.q_count,n("iM").textContent=e.marks_per_q,n("iT").textContent=e.duration_min,n("iV").textContent=e.max_violations,n("iR").textContent=e.resume_window_min,n("iRn").textContent=e.max_resumes,Number(e.negative)>0&&(n("iM").parentNode.innerHTML=n("iM").parentNode.innerHTML.replace("No negative marking.",e.negative+" mark(s) deducted for each wrong answer.")),e.accepting||a("mLogin","The assessment is not accepting candidates at present."))}).catch(function(){});var l=0,d=null;function m(){l=60,n("bResend").disabled=!0,clearInterval(d),d=setInterval(function(){l--,n("bResend").textContent=l>0?"Resend OTP ("+l+"s)":"Resend OTP",l<=0&&(clearInterval(d),n("bResend").disabled=!1)},1e3)}function f(){return Date.now()+i.off}function v(){if(!i.done){var e=i.deadline-f();n("hTimer").textContent=function(e){e=Math.max(0,e);var t=Math.floor(e/1e3),n=Math.floor(t/60);return(n<10?"0":"")+n+":"+(t%60<10?"0":"")+t%60}(e),n("hTimer").classList.toggle("low",e<3e5),!i.warned&&f()>=i.warnAt&&(i.warned=!0,c("w","5 minutes left","About "+Math.max(1,Math.round(e/6e4))+" minutes remain. Review your answers and submit. The test will be submitted automatically when time ends.",[{t:"OK",f:u}]),k("warn_5min","")),e<=0&&T("time")}}function h(){var e=n("hVio");e.classList.remove("hide"),e.textContent="Window left: "+i.vio+"/"+i.maxV,e.classList.toggle("on",i.vio>0)}function p(e){var t=i.ans[e.qid];return Array.isArray(t)?t.length>0:null!=t&&""!==String(t).trim()}function b(){var t=i.qs[i.cur];if(t){n("qNum").textContent="Question "+(i.cur+1),n("qOf").textContent="of "+i.qs.length,n("qType").textContent="multi"===t.type?"Select all correct answers":"numeric"===t.type?"Enter a number":"short"===t.type?"Short answer":"Select one answer",n("qText").textContent=t.text,t.image?(n("qImg").src=t.image,n("qImg").classList.remove("hide")):n("qImg").classList.add("hide");var o=n("qOpts");if(o.innerHTML="","single"===t.type||"multi"===t.type){var a=i.ans[t.qid]||[];t.options.forEach(function(e,n){var s=document.createElement("div");s.className="opt"+(a.indexOf(e.o)>=0?" sel":"");var r=document.createElement("span");r.className="l",r.textContent="ABCDEFGH"[n],s.appendChild(r);var c=document.createElement("span");if(e.img){var u=document.createElement("img");u.src=e.img,u.alt="Option "+"ABCDEFGH"[n],c.appendChild(u)}if(e.t){var l=document.createElement("span");l.textContent=e.t,c.appendChild(l)}s.appendChild(c),s.onclick=function(){var n=(i.ans[t.qid]||[]).slice();if("single"===t.type)n=[e.o];else{var o=n.indexOf(e.o);o>=0?n.splice(o,1):n.push(e.o)}i.ans[t.qid]=n,y(),b()},o.appendChild(s)})}else{var s=document.createElement("short"===t.type?"textarea":"input");"short"!==t.type?(s.type="text",s.inputMode="decimal"):s.rows=4,s.value=i.ans[t.qid]||"",s.oninput=function(){i.ans[t.qid]=s.value,y(),g()},o.appendChild(s)}n("bPrev").disabled=0===i.cur,n("bNext").innerHTML=i.cur===i.qs.length-1?"Save":"Save &amp; next &#8594;",n("bRev").textContent=i.rev[t.qid]?"Unmark review":"Mark for review",g();try{e.setItem("bma_cur_"+i.email,i.cur)}catch(e){}}}function g(){var e=n("pal");e.innerHTML="";var t=0;i.qs.forEach(function(n,o){var a=document.createElement("button");a.textContent=o+1,p(n)&&(a.className="ans",t++),i.rev[n.qid]&&(a.className="rev"),o===i.cur&&(a.className+=" cur"),a.onclick=function(){i.cur=o,b()},e.appendChild(a)}),n("cnt").textContent=t+" of "+i.qs.length+" answered"}n("bSend").onclick=function(){if(!n("fRead").checked)return a("mLogin",'Please read the instructions and tick "I have read the instructions".');!function(){var e=n("fEmail").value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return a("mLogin","Please enter a valid email ID.");var t={action:"request_otp",email:e,name:n("fName").value.trim(),phone:n("fPhone").value.trim(),consent:n("fConsent").checked};n("bSend").disabled=!0,a("mLogin",""),r(t).then(function(t){if(n("bSend").disabled=!1,!t.ok)return a("mLogin",t.msg||"Could not send OTP.");i.email=e,n("oEmail").textContent=e,n("oMode").textContent="resume"===t.mode?"You are re-entering a test that is already running. The timer has not stopped.":"The timer starts as soon as you verify the OTP.",a("mOtp",t.msg,!0),o("sOtp"),n("fOtp").value="",n("fOtp").focus(),m()}).catch(function(){n("bSend").disabled=!1,a("mLogin","Network error. Please check your internet connection and try again.")})}()},n("bHave").onclick=function(){var e=n("fEmail").value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e))return a("mLogin","Enter your email ID first.");i.email=e,n("oEmail").textContent=e,n("oMode").textContent="",a("mOtp",""),o("sOtp"),n("bResend").disabled=!1},n("bBack").onclick=function(){o("sLogin")},n("bResend").onclick=function(){n("fEmail").value=i.email,n("fRead").checked||(n("fRead").checked=!0),r({action:"request_otp",email:i.email,name:n("fName").value.trim(),phone:n("fPhone").value.trim(),consent:n("fConsent").checked}).then(function(e){a("mOtp",e.msg,e.ok),e.ok&&m()})},n("fOtp").addEventListener("input",function(){this.value=this.value.replace(/\D/g,"").slice(0,6),6===this.value.length&&n("bVerify").focus()}),n("fOtp").addEventListener("keydown",function(e){"Enter"===e.key&&n("bVerify").click()}),n("bVerify").onclick=function(){var t=n("fOtp").value;if(6!==t.length)return a("mOtp","Enter the 6-digit OTP.");n("bVerify").disabled=!0,a("mOtp",""),r({action:"verify_otp",email:i.email,otp:t}).then(function(t){if(n("bVerify").disabled=!1,!t.ok)return a("mOtp",t.msg||"Verification failed.");try{!function(t){i.token=t.token,i.qs=t.questions||[],i.ans=t.answers||{},i.deadline=t.deadline_ms,i.off=t.now-Date.now(),i.warnAt=t.warn_at_ms,i.maxV=t.max_violations||3,i.vio=t.violations||0,i.cur=Math.min(i.qs.length-1,Number(e.getItem("bma_cur_"+i.email)||0))||0;try{i.rev=JSON.parse(e.getItem("bma_rev_"+i.email)||"{}")}catch(e){i.rev={}}n("hTitle").textContent=(t.test_name||"Assessment")+" · "+(t.name||t.email),i.warned=f()>=i.warnAt,o("sTest"),n("hTimer").classList.remove("hide"),h(),b(),v(),setInterval(v,500),setInterval(function(){i.done||x(!1)},6e4),i.started=!0;var a="resume"===t.mode?"Welcome back. Re-entry "+t.resumes+" of "+t.max_resumes+". Your saved answers have been restored.":"Your test has started. Stay in full screen and do not leave this window until you submit.";L()?c("","resume"===t.mode?"Test resumed":"Test started",a,[{t:"Enter full screen and continue",f:function(){_(),u()}}]):c("","resume"===t.mode?"Test resumed":"Test started",a,[{t:"Continue",f:u}])}(t)}catch(e){a("mOtp","Page error: "+e.message+". Please contact HR.")}}).catch(function(e){n("bVerify").disabled=!1,a("mOtp","Network error ("+(e&&e.message||"no response")+"). Please check your connection and try again.")})},n("bPrev").onclick=function(){i.cur>0&&(i.cur--,b())},n("bNext").onclick=function(){x(!1),i.cur<i.qs.length-1?(i.cur++,b()):s("Saved")},n("bClear").onclick=function(){var e=i.qs[i.cur];delete i.ans[e.qid],i.ans[e.qid]="single"===e.type||"multi"===e.type?[]:"",y(),b()},n("bRev").onclick=function(){var t=i.qs[i.cur];i.rev[t.qid]=!i.rev[t.qid];try{e.setItem("bma_rev_"+i.email,JSON.stringify(i.rev))}catch(e){}b()},n("bSubmit").onclick=function(){c("","Submit the test?","You have answered "+i.qs.filter(p).length+" of "+i.qs.length+" questions. You cannot change your answers after submitting.",[{t:"Cancel",sec:!0,f:u},{t:"Submit now",f:function(){u(),T("manual")}}])};var w=null;function y(){i.dirty=!0,clearTimeout(w),w=setTimeout(function(){x(!1)},2500)}function k(e,t){i.events.push({t:f(),type:e,d:t||""})}function x(e){if(i.done||!i.token)return Promise.resolve();if(i.saving)return i.dirty=!0,Promise.resolve();if(!e&&!i.dirty&&!i.events.length&&Date.now()-i.lastSave<55e3)return Promise.resolve();i.saving=!0;var t=i.events.splice(0);return i.dirty=!1,r({action:"save",email:i.email,token:i.token,answers:i.ans,events:t,violations:i.vio}).then(function(e){if(i.saving=!1,i.lastSave=Date.now(),e.ok&&e.submitted)return q(e);if(!e.ok){if("submitted"===e.code||"session"===e.code)return i.done=!0,E("Window closed",e.msg);if("timeup"===e.code)return T("time")}n("saveSt").textContent="All answers saved at "+(new Date).toLocaleTimeString(),i.dirty&&x(!1)}).catch(function(){i.saving=!1,i.events=t.concat(i.events),i.dirty=!0,n("saveSt").textContent="Offline. Your answers will be saved when the connection returns.",setTimeout(function(){x(!0)},5e3)})}var C=!1;function T(e){if(!i.done&&!C){C=!0,clearTimeout(w),c("","Submitting...","Please wait. Do not close this window.",[]);var t=i.events.splice(0);!function o(a){r({action:"submit",email:i.email,token:i.token,answers:i.ans,events:t,violations:i.vio,reason:e}).then(function(t){return t.ok?q(t):"submitted"===t.code?q({reason:e,msg:"Your test has been submitted."}):void E("Could not submit",t.msg||"Please contact HR.")}).catch(function(){n("ovM").textContent="No connection. Retrying... (attempt "+(a+1)+")",setTimeout(function(){o(a+1)},4e3)})}(0)}}function q(t){i.done=!0,u(),O();try{e.removeItem("bma_cur_"+i.email),e.removeItem("bma_rev_"+i.email)}catch(e){}var a="violations"===t.reason?"Your test was submitted automatically because the test window was left "+i.maxV+" times.":"time"===t.reason?"Time is over. Your test was submitted automatically.":"Your answers have been recorded.";n("dTitle").textContent="Test submitted",n("dMsg").textContent=a+" HR will contact you about the next steps.",n("hTimer").classList.add("hide"),o("sDone")}function E(e,t){i.done=!0,u(),O(),n("dTitle").textContent=e,n("dMsg").textContent=t,n("hTimer").classList.add("hide"),o("sDone")}function L(){var e=document.documentElement;return!(!e.requestFullscreen&&!e.webkitRequestFullscreen||/iPhone|iPad|iPod/i.test(navigator.userAgent))}function _(){var e=document.documentElement;try{(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}catch(e){}}function O(){try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}}function S(){return!(!document.fullscreenElement&&!document.webkitFullscreenElement)}function N(e,t){if(i.started&&!i.done){var n=Date.now();k(e,t),n-i.lastV<3e3?x(!0):(i.lastV=n,i.vio++,h(),x(!0),i.vio>=i.maxV?T("violations"):c("w","Warning "+i.vio+" of "+i.maxV,"You left the test window ("+t+"). This has been recorded. On the "+i.maxV+(3===i.maxV?"rd":"th")+" time the test will be submitted automatically.",[{t:L()&&!S()?"Return to full screen":"I understand",f:function(){L()&&!S()&&_(),u()}}]))}}document.addEventListener("visibilitychange",function(){"hidden"===document.visibilityState&&N("tab_hidden","switched tab or minimised")}),window.addEventListener("blur",function(){setTimeout(function(){document.hasFocus()||N("window_blur","another app, file or window was opened")},300)}),document.addEventListener("fullscreenchange",function(){!i.started||i.done||S()||N("fs_exit","left full screen")}),["copy","cut","paste"].forEach(function(e){document.addEventListener(e,function(t){i.started&&!i.done&&(t.preventDefault(),k(e,""),s(e.charAt(0).toUpperCase()+e.slice(1)+" is disabled during the test."))})}),document.addEventListener("contextmenu",function(e){i.started&&!i.done&&(e.preventDefault(),k("right_click",""))}),document.addEventListener("keydown",function(e){if(i.started&&!i.done){var t=(e.key||"").toLowerCase();((e.ctrlKey||e.metaKey)&&["c","v","x","a","p","s","u"].indexOf(t)>=0||"f12"===t||(e.ctrlKey||e.metaKey)&&e.shiftKey&&["i","j","c"].indexOf(t)>=0)&&(e.preventDefault(),k("key_blocked",(e.ctrlKey?"Ctrl+":"")+(e.shiftKey?"Shift+":"")+e.key),s("This key is disabled during the test."))}}),document.addEventListener("keyup",function(e){i.started&&!i.done&&"PrintScreen"===e.key&&(k("print_screen",""),s("Screenshots are not allowed."))}),window.addEventListener("beforeunload",function(e){if(i.started&&!i.done){try{navigator.sendBeacon(t,new Blob([JSON.stringify({action:"save",email:i.email,token:i.token,answers:i.ans,events:i.events.concat([{t:f(),type:"page_close",d:""}]),violations:i.vio})],{type:"application/json"}))}catch(e){}e.preventDefault(),e.returnValue=""}}),window.addEventListener("online",function(){i.started&&!i.done&&x(!0)})}();</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bull Machines - Online Assessment</title>
+<style>
+:root{--red:#c8102e;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f5f6f8;--ok:#15803d;--warn:#b45309}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:#111827;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px;padding-top:max(8px,env(safe-area-inset-top));position:sticky;top:0;z-index:20}
+header img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+header .t{font-weight:600;font-size:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .r{display:flex;gap:8px;align-items:center;font-size:13px;margin-left:auto}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px;background:#1f2937;padding:4px 10px;border-radius:6px;white-space:nowrap}
+.timer.low{background:var(--red)}
+.vio{background:#374151;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.vio.on{background:var(--warn)}
+main{max-width:980px;margin:18px auto;padding:0 12px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 6px}
+h2{font-size:17px;margin:0 0 10px}
+h3{font-size:16px;margin:0 0 4px}
+.mut{color:var(--mut)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input[type=text],input[type=email],input[type=tel],input[type=number],textarea{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;font-family:inherit}
+input:focus,textarea:focus{outline:2px solid #fecaca;border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:8px;padding:11px 18px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;background:var(--red);color:#fff;font-family:inherit}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #d1d5db}
+.btn.dark{background:#111827}
+.btn.wide{width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}
+.chk input{margin-top:3px;width:20px;height:20px;flex:0 0 auto}
+.msg{margin-top:12px;padding:10px 12px;border-radius:8px;display:none;font-size:14px}
+.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+ul.ins{margin:6px 0 0;padding-left:20px;line-height:1.7;font-size:14px}
+.otp{letter-spacing:10px;font-size:26px;text-align:center;font-weight:700;max-width:260px}
+/* journey overview, menu and branch cards */
+.steps{list-style:none;margin:10px 0 0;padding:0}
+.steps li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps .n{width:28px;height:28px;border-radius:50%;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:0 0 auto;background:#fff}
+.steps .done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps .next .n{border-color:var(--red);color:var(--red)}
+.steps .grow{min-width:0}
+.steps .meta{font-size:13px;color:var(--mut);white-space:nowrap}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.menu .card .meta2{font-size:13px;color:var(--mut);margin:8px 0}
+.menu .card{margin:0;display:flex;flex-direction:column}
+.menu .card .btn{margin-top:auto}
+.menu .card .push{flex:1;min-height:14px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:#f3f4f6;color:var(--mut);vertical-align:2px;margin-left:6px}
+.tag.ok{background:#dcfce7;color:var(--ok)}
+.tag.go{background:#fef3c7;color:var(--warn)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.choice{border:2px solid var(--line);border-radius:12px;background:#fff;padding:18px 12px;text-align:center;cursor:pointer;font-family:inherit;font-size:15px;color:var(--ink)}
+.choice:hover,.choice:focus{border-color:var(--red);outline:0}
+.choice b{display:block;font-size:17px;margin-bottom:4px}
+.choice span{font-size:13px;color:var(--mut)}
+.banner{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.facts div{background:#f3f4f6;border-radius:8px;padding:8px 14px;font-size:14px}
+.facts b{display:block;font-size:18px}
+.tick{width:64px;height:64px;border-radius:50%;background:#dcfce7;color:var(--ok);display:flex;align-items:center;justify-content:center;font-size:34px;margin:0 auto 12px}
+/* test screen */
+.layout{display:grid;grid-template-columns:1fr 250px;gap:14px;align-items:start}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.qn{font-weight:700;color:var(--red)}
+.qtext{font-size:17px;line-height:1.6;white-space:pre-wrap;margin:6px 0 12px;overflow-wrap:anywhere}
+.qimg{max-width:100%;max-height:340px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;display:block;margin:0 0 12px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer;background:#fff;min-height:52px;touch-action:manipulation}
+.opt:hover{border-color:#fca5a5}
+.opt.sel{border-color:var(--red);background:#fef2f2}
+.opt .l{width:30px;height:30px;border-radius:50%;border:2px solid #d1d5db;display:flex;align-items:center;justify-content:center;font-weight:700;flex:0 0 auto}
+.opt.sel .l{background:var(--red);border-color:var(--red);color:#fff}
+.opt span.x{min-width:0;overflow-wrap:anywhere}
+.opt img{max-height:120px;max-width:100%}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pal button{border:1px solid #d1d5db;background:#fff;border-radius:6px;padding:9px 0;font-weight:600;cursor:pointer;font-family:inherit;min-height:40px}
+.pal button.ans{background:#dcfce7;border-color:#86efac}
+.pal button.rev{background:#fef3c7;border-color:#fcd34d}
+.pal button.cur{outline:2px solid var(--red)}
+.leg{font-size:12px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1px solid #d1d5db}
+.save{font-size:12px;color:var(--mut);margin-top:10px}
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.75);display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+.ov.on{display:flex}
+.ov .box{background:#fff;border-radius:12px;max-width:480px;width:100%;padding:22px;text-align:center;max-height:90vh;overflow:auto}
+.ov .box.w h2{color:var(--warn)}
+.ov .box.e h2{color:var(--red)}
+.hide{display:none!important}
+.camwrap{background:#0b1220;border-radius:12px;overflow:hidden;max-width:420px;margin:14px auto;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:#cbd5e1;text-align:center;font-size:14px}
+.camwrap video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#camMini{position:fixed;right:10px;bottom:10px;width:96px;height:72px;border-radius:8px;border:2px solid #16a34a;object-fit:cover;transform:scaleX(-1);z-index:40;background:#000}
+.choice[disabled]{opacity:.45;cursor:not-allowed;border-style:dashed}
+.noselect{user-select:none;-webkit-user-select:none}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;border-radius:8px;z-index:200;display:none;font-size:14px;max-width:90vw}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .menu{grid-template-columns:1fr}
+  .pal{grid-template-columns:repeat(8,1fr)}
+  .pal button{padding:6px 0}
+}
+@media(max-width:600px){
+  body{font-size:15px}
+  main{margin:10px auto;padding:0 8px}
+  header{gap:8px;padding-left:10px;padding-right:10px}
+  header .t{display:none}
+  header img{height:30px}
+  .card{padding:14px;border-radius:10px}
+  h1{font-size:20px}
+  .choices{grid-template-columns:1fr}
+  .choice{padding:14px 12px}
+  .qtext{font-size:16px}
+  .otp{letter-spacing:6px;font-size:22px;max-width:100%}
+  .row .btn:not(.grow){flex:1 1 140px}
+  /* test controls stay in reach at the bottom of the screen */
+  .nav{position:sticky;bottom:0;background:#fff;margin:14px -14px -14px;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));border-top:1px solid var(--line);border-radius:0 0 10px 10px;box-shadow:0 -4px 10px rgba(0,0,0,.05)}
+  .nav .btn{flex:1 1 calc(50% - 8px);padding:10px 8px;font-size:14px}
+  .nav .grow{display:none}
+  .nav #bNext{flex-basis:100%}
+  .steps .meta{white-space:normal;text-align:right}
+}
+</style>
+</head>
+<body class="noselect">
+<header>
+  <img src="data:image/png;base64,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" alt="Bull Machines">
+  <div class="t" id="hTitle">Online Assessment</div>
+  <div class="r">
+    <span id="hVio" class="vio hide" title="Times the test window was left"></span>
+    <span id="hTimer" class="timer hide">--:--</span>
+  </div>
+</header>
+<main>
+
+<!-- 1. Details form -->
+<section id="sLogin">
+  <div class="card">
+    <h1 id="tName">Bull Machines Online Assessment</h1>
+    <div class="mut">Bull Machines Pvt Ltd &middot; Engineering recruitment</div>
+    <h2 style="margin-top:16px">Tests you can take</h2>
+    <ul class="steps" id="ovSteps"></ul>
+    <h2 style="margin-top:16px">Instructions</h2>
+    <ul class="ins" id="insList"></ul>
+  </div>
+  <div class="card">
+    <h2>Your details</h2>
+    <label for="fName">Full name</label>
+    <input id="fName" type="text" maxlength="80" autocomplete="name">
+    <label for="fPhone">Phone number</label>
+    <input id="fPhone" type="tel" maxlength="16" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number">
+    <label for="fBull">Bull registered ID</label>
+    <input id="fBull" type="text" maxlength="30" autocomplete="off" autocapitalize="characters">
+    <label for="fEmail">Mail ID</label>
+    <input id="fEmail" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="name@example.com">
+    <label class="chk"><input type="checkbox" id="fConsent"><span>I consent to Bull Machines Pvt Ltd processing my name, phone number, Bull registered ID, mail ID, answers and test-activity log (tab/window switches, copy-paste attempts, device and IP details) for this recruitment assessment, under the Digital Personal Data Protection Act, 2023. The data is kept as per the Bull Machines HR data retention policy, and I can ask HR to delete it.</span></label>
+    <div class="row" style="margin-top:16px"><button class="btn wide" id="bSend">Start test</button></div>
+    <div class="msg" id="mLogin"></div>
+  </div>
+</section>
+
+<!-- 1b. Camera check -->
+<section id="sCam" class="hide">
+  <div class="card" style="text-align:center">
+    <h1>Camera check</h1>
+    <div class="mut">Camera access is required to take the test. Allow the camera when your browser asks, make sure your face is visible, then continue. Your camera stays on during the test. Video is not recorded or stored.</div>
+    <div class="camwrap" id="camBox"><span id="camTxt">Camera is off</span></div>
+    <div class="msg" id="mCam"></div>
+    <div class="row" style="justify-content:center;gap:10px">
+      <button class="btn sec" id="bCamOn">Allow camera</button>
+      <button class="btn" id="bCamGo" disabled>Continue</button>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Menu: four tests, any order -->
+<section id="sMenu" class="hide">
+  <div class="card">
+    <h1 id="mHello">Welcome</h1>
+    <div class="mut">Choose any test to begin. You can take them in any order and attend each one once. The timer of a test starts when you confirm Start.</div>
+    <div class="msg" id="mMenu"></div>
+  </div>
+  <div class="menu" id="menuCards"></div>
+</section>
+
+<!-- 4. Technical branch -->
+<section id="sBranch" class="hide">
+  <div class="card">
+    <h1>Technical</h1>
+    <div class="mut">Choose your department. Choose only one department. Once you click it, the other two are locked and you can attend that department test only.</div>
+    <div class="choices" id="branchBtns"></div>
+    <div class="row" style="margin-top:16px"><button class="btn sec" id="bBranchBack">&#8592; Back to menu</button></div>
+  </div>
+</section>
+
+<!-- 6. The test -->
+<section id="sTest" class="hide">
+  <div class="layout">
+    <div class="card">
+      <div class="qhead">
+        <div><span class="qn" id="qNum">Q1</span> <span class="mut" id="qOf"></span></div>
+        <span class="mut" id="qType"></span>
+      </div>
+      <div class="qtext" id="qText"></div>
+      <img id="qImg" class="qimg hide" alt="Question figure">
+      <div id="qOpts"></div>
+      <div class="nav">
+        <button class="btn sec" id="bPrev">&#8592; Previous</button>
+        <button class="btn sec" id="bClear">Clear answer</button>
+        <button class="btn sec" id="bRev">Mark for review</button>
+        <span class="grow"></span>
+        <button class="btn" id="bNext">Save &amp; next &#8594;</button>
+      </div>
+      <div class="save" id="saveSt"></div>
+    </div>
+    <div class="card side">
+      <h2>Questions</h2>
+      <div class="pal" id="pal"></div>
+      <div class="leg"><span><i style="background:#dcfce7"></i>Answered</span><span><i style="background:#fef3c7"></i>Review</span><span><i></i>Not answered</span></div>
+      <div class="mut" style="font-size:13px" id="cnt"></div>
+      <button class="btn dark wide" style="margin-top:12px" id="bSubmit">Submit test</button>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Thank you -->
+<section id="sDone" class="hide">
+  <div class="card" style="text-align:center">
+    <div class="tick" id="dTick">&#10003;</div>
+    <h1 id="dTitle">Thank you for attending</h1>
+    <p id="dMsg" class="mut"></p>
+    <p class="mut" id="dClose">You may close this window now.</p>
+  </div>
+</section>
+
+</main>
+<div class="ov" id="ov"><div class="box" id="ovBox"><h2 id="ovT"></h2><p id="ovM"></p><div class="row" style="justify-content:center;margin-top:14px" id="ovB"></div></div></div>
+<video id="camMini" class="hide" muted playsinline autoplay></video>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+  var store = (function () {
+    try { var s = window.localStorage; s.setItem('_t', '1'); s.removeItem('_t'); return s; }
+    catch (e) { var m = {}; return { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; } }; }
+  })();
+  var API = location.pathname.replace(/\/[^\/]*$/, '') + '/bull-assessment-api';
+  var $ = function (id) { return document.getElementById(id); };
+  var LET = 'ABCDEFGH';
+
+  var S = {
+    email: '', token: '', name: '', menu: [], cfg: null, pending: null,
+    stage: null, qs: [], ans: {}, rev: {}, cur: 0, deadline: 0, off: 0, warnAt: 0, warnMin: 5,
+    maxV: 5, vio: 0, cam: null, camOff: false, grace: 0, afterCam: null, events: [], dirty: false, saving: false, submitting: false, started: false,
+    lastV: 0, warned: false, lastSave: 0, tick: null, auto: null, saveT: null
+  };
+
+  /* ---------------------------------------------------------------- helpers */
+  var SECTIONS = ['sLogin', 'sCam', 'sMenu', 'sBranch', 'sTest', 'sDone'];
+  function show(id) {
+    SECTIONS.forEach(function (s) { $(s).classList.toggle('hide', s !== id); });
+    window.scrollTo(0, 0);
+  }
+  function note(id, text, good) {
+    var el = $(id);
+    el.className = 'msg ' + (text ? (good ? 'ok' : 'err') : '');
+    el.textContent = text || '';
+  }
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.style.display = 'block';
+    clearTimeout(toast.h); toast.h = setTimeout(function () { el.style.display = 'none'; }, 2500);
+  }
+  function call(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+  function dialog(kind, title, text, buttons) {
+    $('ovBox').className = 'box ' + (kind || '');
+    $('ovT').textContent = title; $('ovM').textContent = text;
+    var b = $('ovB'); b.innerHTML = '';
+    (buttons || []).forEach(function (x) {
+      var el = document.createElement('button');
+      el.className = 'btn' + (x.sec ? ' sec' : ''); el.textContent = x.t; el.onclick = x.f; b.appendChild(el);
+    });
+    $('ov').classList.add('on');
+  }
+  function closeDialog() { $('ov').classList.remove('on'); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function plural(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* ------------------------------------------------------- login and config */
+  var PHONE = /^\+?[0-9][0-9 \-]{8,14}[0-9]$/;
+  function overview(tests) {
+    var ul = $('ovSteps'); ul.innerHTML = '';
+    tests.forEach(function (t, i) {
+      var li = el('li'); li.appendChild(el('span', 'n', String(i + 1)));
+      var g = el('div', 'grow'); g.appendChild(el('b', null, t.name)); g.appendChild(el('div', 'mut', t.desc)); li.appendChild(g);
+      var s = t.stages[0];
+      li.appendChild(el('div', 'meta', t.key === 'technical' ? 'choose your department' : plural(s.q, 'question') + ' \u00b7 ' + s.min + ' min'));
+      ul.appendChild(li);
+    });
+  }
+  function rules(cfg) {
+    var l = $('insList'); l.innerHTML = '';
+    function add(html) { var li = document.createElement('li'); li.innerHTML = html; l.appendChild(li); }
+    add('Fill in your details and press <b>Start test</b>. You will see four tests: <b>Aptitude</b>, <b>Mindset Quiz</b>, <b>Engineering GK Quiz</b> and <b>Technical</b>. Take them in any order, whenever you are ready.');
+    add('In <b>Technical</b> you choose <b>Mechanical</b>, <b>Electrical</b> or <b>Electronics</b> and get that department\'s questions.');
+    add('Each test can be taken <b>only once</b>. Its timer starts when you confirm Start and does not pause.');
+    add('The Mindset Quiz has no right or wrong answers: choose what fits you best.');
+    add('Each test runs in full screen. <b>Do not switch tabs, open other apps or files, or leave this window.</b> Every time you leave, switch to another screen, app or device link, or turn the camera off, you get a warning. After <b>' + cfg.max_violations + '</b> warnings, that test is submitted automatically.');
+    add('<b>Camera access is required.</b> After your details you will be asked to allow the camera. It stays on during the test. Video is not recorded.');
+    add('Copy, paste and right-click are disabled and logged.');
+    add('Your answers are saved automatically. If the tab closes by mistake, enter the same details again within <b>' + cfg.resume_window_min + '</b> minutes of starting that test, a maximum of <b>' + cfg.max_resumes + '</b> times.');
+    add('You get a warning shortly before time ends. A test is submitted automatically when its time ends.');
+  }
+  call({ action: 'config' }).then(function (c) {
+    if (!c || !c.ok) return;
+    S.cfg = c;
+    $('tName').textContent = c.test_name;
+    document.title = c.test_name + ' - Bull Machines';
+    overview(c.rounds || []); rules(c);
+    if (!c.accepting) note('mLogin', 'The assessment is not accepting candidates at present.');
+  }).catch(function () {});
+
+  $('bSend').onclick = function () {
+    var name = $('fName').value.trim(), phone = $('fPhone').value.trim(), bull = $('fBull').value.trim().toUpperCase(),
+      email = $('fEmail').value.trim().toLowerCase();
+    if (name.length < 2) return note('mLogin', 'Please enter your full name.');
+    if (!PHONE.test(phone)) return note('mLogin', 'Please enter a valid phone number (10 to 13 digits).');
+    if (bull.length < 2) return note('mLogin', 'Please enter your Bull registered ID.');
+    if (!EMAIL.test(email)) return note('mLogin', 'Please enter a valid mail ID.');
+    if (!$('fConsent').checked) return note('mLogin', 'Please tick the consent box to continue.');
+    $('bSend').disabled = true; note('mLogin', '');
+    call({ action: 'login', name: name, phone: phone, bull_id: bull, email: email, consent: true }).then(function (r) {
+      $('bSend').disabled = false;
+      if (!r.ok) return note('mLogin', r.msg || 'Could not start. Please try again.');
+      S.email = email;
+      try {
+        if (r.mode === 'resume') return camCheck(function () { enterStage(r); });
+        S.token = r.token; S.name = r.name || name; S.maxV = r.max_violations || 5; S.menu = r.menu;
+        camCheck(function () { call({ action: 'camera_ok', email: S.email, token: S.token }).then(function (k) { if (k.ok) renderMenu(); else note('mCam', k.msg || 'Camera check failed.'); }); });
+      } catch (e) { note('mLogin', 'Page error: ' + e.message + '. Please contact HR.'); }
+    }).catch(function () { $('bSend').disabled = false; note('mLogin', 'Network error. Please check your internet connection and try again.'); });
+  };
+
+  /* ----------------------------------------------------------------- camera */
+  function camLive() {
+    var t = S.cam && S.cam.getVideoTracks()[0];
+    return !!(t && t.readyState === 'live' && t.enabled && !t.muted);
+  }
+  function camAsk() {
+    S.grace = Date.now() + 5000;  /* the browser permission prompt must not count as leaving */
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+      return Promise.reject({ name: 'Insecure' });
+    }
+    return navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 } }, audio: false }).then(function (st) {
+      if (S.cam) S.cam.getTracks().forEach(function (t) { t.stop(); });
+      S.cam = st;
+      var mini = $('camMini'); mini.srcObject = st; mini.play().catch(function () {});
+      var tr = st.getVideoTracks()[0];
+      tr.onended = tr.onmute = function () { /* picked up by the watcher */ };
+      return st;
+    });
+  }
+  function camError(e) {
+    var n = e && e.name;
+    if (n === 'Insecure') return 'This browser cannot open the camera on this link. Open the test using the https:// link given by HR.';
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'Camera access is blocked. Click the camera icon in the address bar, choose Allow, then press Allow camera again.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError') return 'No camera was found on this device. Connect a camera and try again.';
+    if (n === 'NotReadableError') return 'The camera is being used by another app. Close it and try again.';
+    return 'Could not start the camera. Please try again.';
+  }
+  function camCheck(done) {
+    S.afterCam = done; $('bCamGo').disabled = true; note('mCam', '');
+    $('camBox').innerHTML = '<span id="camTxt">Camera is off</span>';
+    show('sCam');
+    if (camLive()) camShow();
+  }
+  function camShow() {
+    var box = $('camBox'); box.innerHTML = '';
+    var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.autoplay = true; v.srcObject = S.cam;
+    box.appendChild(v); v.play().catch(function () {});
+    var tries = 0;
+    (function chk() {
+      if (v.readyState >= 2 && v.videoWidth > 0) { $('bCamGo').disabled = !camLive(); return note('mCam', camLive() ? 'Camera is working.' : 'Camera is not sending video.', camLive()); }
+      if (++tries > 40) return note('mCam', 'Camera is not sending video. Close other apps using the camera and press Allow camera again.');
+      setTimeout(chk, 250);
+    })();
+  }
+  $('bCamOn').onclick = function () {
+    note('mCam', 'Waiting for camera permission...');
+    camAsk().then(camShow).catch(function (e) { note('mCam', camError(e)); });
+  };
+  $('bCamGo').onclick = function () {
+    if (!camLive()) return note('mCam', 'Camera is not on. Press Allow camera.');
+    $('camMini').classList.remove('hide');
+    var f = S.afterCam; S.afterCam = null; if (f) f();
+  };
+  setInterval(function () {
+    if (!S.started || S.submitting) return;
+    if (camLive()) { S.camOff = false; return; }
+    if (Date.now() < S.grace) return;
+    /* one warning when the camera goes off, then one more every 20 s while it stays off */
+    if (S.camOff && Date.now() - S.camOffAt < 20000) return;
+    S.camOff = true; S.camOffAt = Date.now();
+    leftWindow('camera_off', 'the camera was turned off or blocked', function () { camAsk().then(function () { S.camOff = false; }).catch(function (e) { console.log('camAsk failed', e && e.name, e && e.message); toast(camError(e)); }); }, 'Turn camera on');
+  }, 2000);
+
+  /* ------------------------------------------------------------------- menu */
+  function renderMenu(banner) {
+    $('hTitle').textContent = (S.cfg ? S.cfg.test_name : 'Assessment') + ' \u00b7 ' + (S.name || S.email);
+    $('mHello').textContent = 'Welcome' + (S.name ? ', ' + S.name : '');
+    note('mMenu', banner || '', true);
+    var box = $('menuCards'); box.innerHTML = '';
+    S.menu.forEach(function (t) {
+      var card = el('div', 'card');
+      var h = el('h2', null, t.name);
+      h.appendChild(el('span', 'tag' + (t.status === 'done' ? ' ok' : t.status === 'started' ? ' go' : ''),
+        t.status === 'done' ? 'Completed' : t.status === 'started' ? 'In progress' : 'Not taken'));
+      card.appendChild(h);
+      card.appendChild(el('div', 'mut', t.desc));
+      var s = t.stages[0];
+      card.appendChild(el('div', 'meta2', t.branch ? (t.selected ? t.stages.filter(function (x) { return x.key === t.selected; })[0].name + ' \u00b7 ' + s.min + ' min · other departments locked' : 'Mechanical \u00b7 Electrical \u00b7 Electronics') :
+        plural(s.q, 'question') + ' \u00b7 ' + s.min + ' min'));
+      card.appendChild(el('div', 'push'));
+      var b = el('button', 'btn');
+      if (t.status === 'done') { b.textContent = 'Completed'; b.disabled = true; b.className = 'btn sec'; }
+      else if (t.branch && !t.selected) { b.textContent = 'Choose department'; b.onclick = function () { renderBranches(t); }; }
+      else { b.textContent = 'Start ' + t.name; b.onclick = function () { confirmStart(t, t.selected || ''); }; }
+      card.appendChild(b);
+      box.appendChild(card);
+    });
+    show('sMenu');
+  }
+  function renderBranches(t) {
+    var box = $('branchBtns'); box.innerHTML = '';
+    t.stages.forEach(function (s) {
+      var b = el('button', 'choice');
+      b.appendChild(el('b', null, s.name));
+      b.appendChild(el('span', null, plural(s.q, 'question') + ' \u00b7 ' + s.min + ' min'));
+      if (t.selected && t.selected !== s.key) { b.disabled = true; b.appendChild(el('span', null, ' Locked')); } else b.onclick = function () { confirmStart(t, s.key); };
+      box.appendChild(b);
+    });
+    show('sBranch');
+  }
+  $('bBranchBack').onclick = function () { renderMenu(); };
+  function confirmStart(t, branch) {
+    var s = branch ? t.stages.filter(function (x) { return x.key === branch; })[0] : t.stages[0];
+    var label = branch ? 'Technical - ' + s.name : t.name;
+    dialog('', 'Start ' + label + '?', plural(s.q, 'question') + ' in ' + s.min + ' minutes. The timer starts now and does not pause.' + (branch ? ' You are choosing ' + s.name + ' only. The other two departments will be locked and cannot be changed.' : ''), [
+      { t: 'Cancel', sec: true, f: closeDialog },
+      { t: 'Start', f: function () { closeDialog(); startTest(t.key, branch); } }
+    ]);
+  }
+  function startTest(rk, branch) {
+    call({ action: 'start_stage', email: S.email, token: S.token, round: rk, branch: branch })
+      .then(function (r) {
+        if (!r.ok) {
+          if (r.code === 'session' || r.code === 'submitted') return finishAll('Window closed', r.msg);
+          renderMenu(); return note('mMenu', r.msg || 'Could not start the test.');
+        }
+        enterStage(r);
+      }).catch(function () { renderMenu(); note('mMenu', 'Network error. Please check your connection and try again.'); });
+  }
+
+  /* -------------------------------------------------------------- the test */
+  function now() { return Date.now() + S.off; }
+  function fmt(ms) {
+    ms = Math.max(0, ms); var t = Math.floor(ms / 1000), h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60;
+    return (h ? h + ':' + (m < 10 ? '0' : '') : '') + (m < 10 && !h ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function key(k) { return 'bma_' + k + '_' + S.email + '_' + (S.stage ? S.stage.round + S.stage.key : ''); }
+  function enterStage(t) {
+    S.token = t.token; S.name = t.name || S.name; S.stage = t.stage || {};
+    S.qs = t.questions || []; S.ans = t.answers || {}; S.deadline = t.deadline_ms; S.off = t.now - Date.now();
+    S.warnAt = t.warn_at_ms; S.warnMin = t.warn_min || 5; S.maxV = t.max_violations || 5; S.vio = t.violations || 0;
+    S.events = []; S.dirty = false; S.saving = false; S.submitting = false; S.lastV = 0; S.camOff = false; S.grace = Date.now() + 4000; S.lastSave = 0; S.rev = {};
+    S.cur = Math.min(S.qs.length - 1, Number(store.getItem(key('cur')) || 0)) || 0;
+    try { S.rev = JSON.parse(store.getItem(key('rev')) || '{}'); } catch (e) { S.rev = {}; }
+    $('hTitle').textContent = (S.stage.name || 'Test') + ' · ' + (S.name || S.email);
+    S.warned = now() >= S.warnAt;
+    show('sTest'); $('hTimer').classList.remove('hide'); showVio(); draw(); timerTick();
+    clearInterval(S.tick); clearInterval(S.auto);
+    S.tick = setInterval(timerTick, 500);
+    S.auto = setInterval(function () { if (!S.submitting) saveNow(false); }, 60000);
+    S.started = true;
+    var txt = t.mode === 'resume' ? 'Welcome back. Re-entry ' + t.resumes + ' of ' + t.max_resumes + '. Your saved answers have been restored.' :
+      'Your test has started. Stay in full screen and do not leave this window until you submit.';
+    var title = t.mode === 'resume' ? (S.stage.name || 'Test') + ' resumed' : (S.stage.name || 'Test') + ' started';
+    if (canFs()) dialog('', title, txt, [{ t: 'Enter full screen and continue', f: function () { goFs(); closeDialog(); } }]);
+    else dialog('', title, txt, [{ t: 'Continue', f: closeDialog }]);
+  }
+  function timerTick() {
+    if (!S.started || S.submitting) return;
+    var left = S.deadline - now();
+    $('hTimer').textContent = fmt(left);
+    $('hTimer').classList.toggle('low', left < S.warnMin * 60000);
+    if (!S.warned && now() >= S.warnAt) {
+      S.warned = true;
+      dialog('w', Math.max(1, Math.round(left / 60000)) + ' minute(s) left', 'Review your answers and submit. The test will be submitted automatically when time ends.', [{ t: 'OK', f: closeDialog }]);
+      logEvent('warn_time', '');
+    }
+    if (left <= 0) submitStage('time');
+  }
+  function showVio() {
+    var e = $('hVio'); e.classList.remove('hide');
+    e.textContent = 'Warnings: ' + S.vio + '/' + S.maxV; e.classList.toggle('on', S.vio > 0);
+  }
+  function answered(q) {
+    var v = S.ans[q.qid];
+    return Array.isArray(v) ? v.length > 0 : v != null && String(v).trim() !== '';
+  }
+  function draw() {
+    var q = S.qs[S.cur]; if (!q) return;
+    $('qNum').textContent = 'Question ' + (S.cur + 1); $('qOf').textContent = 'of ' + S.qs.length;
+    $('qType').textContent = q.type === 'multi' ? 'Select all correct answers' : q.type === 'numeric' ? 'Enter a number' :
+      q.type === 'short' ? 'Short answer' : q.type === 'scale' ? 'Choose the option that fits you best' : 'Select one answer';
+    $('qText').textContent = q.text;
+    if (q.image) { $('qImg').src = q.image; $('qImg').classList.remove('hide'); } else $('qImg').classList.add('hide');
+    var box = $('qOpts'); box.innerHTML = '';
+    if (q.type === 'single' || q.type === 'multi' || q.type === 'scale') {
+      var picked = S.ans[q.qid] || [];
+      q.options.forEach(function (o, i) {
+        var d = el('div', 'opt' + (picked.indexOf(o.o) >= 0 ? ' sel' : ''));
+        d.appendChild(el('span', 'l', LET[i]));
+        var x = el('span', 'x');
+        if (o.img) { var im = el('img'); im.src = o.img; im.alt = 'Option ' + LET[i]; x.appendChild(im); }
+        if (o.t) x.appendChild(el('span', null, o.t));
+        d.appendChild(x);
+        d.onclick = function () {
+          var a = (S.ans[q.qid] || []).slice();
+          if (q.type === 'multi') { var p = a.indexOf(o.o); if (p >= 0) a.splice(p, 1); else a.push(o.o); } else a = [o.o];
+          S.ans[q.qid] = a; changed(); draw();
+        };
+        box.appendChild(d);
+      });
+    } else {
+      var inp = document.createElement(q.type === 'short' ? 'textarea' : 'input');
+      if (q.type === 'short') inp.rows = 4; else { inp.type = 'text'; inp.inputMode = 'decimal'; }
+      inp.value = S.ans[q.qid] || '';
+      inp.oninput = function () { S.ans[q.qid] = inp.value; changed(); palette(); };
+      box.appendChild(inp);
+    }
+    $('bPrev').disabled = S.cur === 0;
+    $('bNext').innerHTML = S.cur === S.qs.length - 1 ? 'Save' : 'Save &amp; next &#8594;';
+    $('bRev').textContent = S.rev[q.qid] ? 'Unmark review' : 'Mark for review';
+    palette();
+    try { store.setItem(key('cur'), S.cur); } catch (e) {}
+  }
+  function palette() {
+    var p = $('pal'); p.innerHTML = ''; var n = 0;
+    S.qs.forEach(function (q, i) {
+      var b = el('button', null, String(i + 1)); b.type = 'button';
+      var c = '';
+      if (answered(q)) { c = 'ans'; n++; }
+      if (S.rev[q.qid]) c = 'rev';
+      if (i === S.cur) c += ' cur';
+      b.className = c; b.onclick = function () { S.cur = i; draw(); };
+      p.appendChild(b);
+    });
+    $('cnt').textContent = n + ' of ' + S.qs.length + ' answered';
+  }
+  $('bPrev').onclick = function () { if (S.cur > 0) { S.cur--; draw(); } };
+  $('bNext').onclick = function () { saveNow(false); if (S.cur < S.qs.length - 1) { S.cur++; draw(); } else toast('Saved'); };
+  $('bClear').onclick = function () {
+    var q = S.qs[S.cur]; S.ans[q.qid] = (q.type === 'single' || q.type === 'multi' || q.type === 'scale') ? [] : '';
+    changed(); draw();
+  };
+  $('bRev').onclick = function () {
+    var q = S.qs[S.cur]; S.rev[q.qid] = !S.rev[q.qid];
+    try { store.setItem(key('rev'), JSON.stringify(S.rev)); } catch (e) {}
+    draw();
+  };
+  $('bSubmit').onclick = function () {
+    var n = S.qs.filter(answered).length;
+    dialog('', 'Submit ' + (S.stage.name || 'the test') + '?', 'You have answered ' + n + ' of ' + S.qs.length + ' questions. You cannot change your answers after submitting.', [
+      { t: 'Cancel', sec: true, f: closeDialog },
+      { t: 'Submit now', f: function () { closeDialog(); submitStage('manual'); } }
+    ]);
+  };
+
+  /* ------------------------------------------------------------ save/submit */
+  function changed() { S.dirty = true; clearTimeout(S.saveT); S.saveT = setTimeout(function () { saveNow(false); }, 2500); }
+  function logEvent(type, d) { S.events.push({ t: now(), type: type, d: d || '' }); }
+  function saveNow(force) {
+    if (!S.started || S.submitting || !S.token) return Promise.resolve();
+    if (S.saving) { S.dirty = true; return Promise.resolve(); }
+    if (!force && !S.dirty && !S.events.length && Date.now() - S.lastSave < 55000) return Promise.resolve();
+    S.saving = true;
+    var ev = S.events.splice(0); S.dirty = false;
+    return call({ action: 'save', email: S.email, token: S.token, answers: S.ans, events: ev, violations: S.vio })
+      .then(function (r) {
+        S.saving = false; S.lastSave = Date.now();
+        if (r.ok && r.submitted) return stageFinished(r);
+        if (!r.ok) {
+          if (r.code === 'submitted' || r.code === 'session') { S.started = false; return finishAll('Window closed', r.msg); }
+          if (r.code === 'timeup') return submitStage('time');
+        }
+        $('saveSt').textContent = 'All answers saved at ' + new Date().toLocaleTimeString();
+        if (S.dirty) saveNow(false);
+      }).catch(function () {
+        S.saving = false; S.events = ev.concat(S.events); S.dirty = true;
+        $('saveSt').textContent = 'Offline. Your answers will be saved when the connection returns.';
+        setTimeout(function () { saveNow(true); }, 5000);
+      });
+  }
+  function submitStage(reason) {
+    if (S.submitting || !S.started) return;
+    S.submitting = true; clearTimeout(S.saveT);
+    dialog('', 'Submitting...', 'Please wait. Do not close this window.', []);
+    var ev = S.events.splice(0);
+    (function go(n) {
+      call({ action: 'submit', email: S.email, token: S.token, answers: S.ans, events: ev, violations: S.vio, reason: reason })
+        .then(function (r) {
+          if (r.ok) return stageFinished(r);
+          if (r.code === 'submitted') return stageFinished({ reason: reason, next: null, all_done: true, round_done: true, menu: S.menu });
+          S.submitting = false; S.started = false; finishAll('Could not submit', r.msg || 'Please contact HR.');
+        }).catch(function () {
+          $('ovM').textContent = 'No connection. Retrying... (attempt ' + (n + 1) + ')';
+          setTimeout(function () { go(n + 1); }, 4000);
+        });
+    })(0);
+  }
+  function endStageUi() {
+    S.started = false; S.submitting = false;
+    clearInterval(S.tick); clearInterval(S.auto); closeDialog(); exitFs();
+    $('hTimer').classList.add('hide'); $('hVio').classList.add('hide');
+    try { store.removeItem(key('cur')); store.removeItem(key('rev')); } catch (e) {}
+  }
+  function stageFinished(r) {
+    var name = (r.stage_done && r.stage_done.name) || (S.stage && S.stage.name) || 'The test';
+    if (S.stage && S.stage.round === 'technical' && name.indexOf('Technical') !== 0) name = 'Technical - ' + name;
+    endStageUi();
+    if (r.menu) S.menu = r.menu;
+    var why = r.reason === 'violations' ? name + ' was submitted automatically because you reached ' + S.maxV + ' warnings.' :
+      r.reason === 'time' ? 'Time is over. ' + name + ' was submitted automatically.' : name + ' submitted.';
+    if (r.all_done) {
+      $('dTitle').textContent = 'Thank you for attending';
+      $('dMsg').textContent = why + ' You have completed all the tests. Your answers have been recorded. HR will contact you about the next steps.';
+      $('dClose').classList.remove('hide'); $('dTick').classList.remove('hide');
+      S.token = ''; return show('sDone');
+    }
+    renderMenu(why + ' You can take another test below, whenever you are ready.');
+  }
+  function finishAll(title, text) {
+    endStageUi(); S.token = '';
+    $('dTitle').textContent = title; $('dMsg').textContent = text || '';
+    $('dClose').classList.remove('hide'); $('dTick').classList.add('hide');
+    show('sDone');
+  }
+
+  /* ------------------------------------------------- full screen and proctor */
+  function canFs() { var e = document.documentElement; return !!(e.requestFullscreen || e.webkitRequestFullscreen) && !/iPhone|iPad|iPod/i.test(navigator.userAgent); }
+  function goFs() { var e = document.documentElement; try { (e.requestFullscreen || e.webkitRequestFullscreen).call(e); } catch (x) {} }
+  function exitFs() { try { if (document.fullscreenElement) document.exitFullscreen(); } catch (x) {} }
+  function inFs() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function ord(n) { return n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th'); }
+  function leftWindow(type, detail, action, label) {
+    if (!S.started || S.submitting || Date.now() < S.grace) return;
+    var t = Date.now(); logEvent(type, detail);
+    if (t - S.lastV < 3000) return void saveNow(true);  /* one leave = one warning, even if several events fire */
+    S.lastV = t; S.vio++; showVio(); saveNow(true);
+    if (S.vio >= S.maxV) return submitStage('violations');
+    var left = S.maxV - S.vio;
+    dialog('w', 'Warning ' + S.vio + ' of ' + S.maxV, 'Not allowed: ' + detail + '. This has been recorded. ' + plural(left, 'warning') + ' left; on the ' + ord(S.maxV) + ' warning the test is submitted automatically.', [
+      { t: label || (canFs() && !inFs() ? 'Return to full screen' : 'I understand'), f: function () { if (action) action(); else if (canFs() && !inFs()) goFs(); closeDialog(); } }
+    ]);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') leftWindow('tab_hidden', 'switched tab or minimised'); });
+  window.addEventListener('blur', function () { setTimeout(function () { if (!document.hasFocus()) leftWindow('window_blur', 'another app, file or window was opened'); }, 300); });
+  document.addEventListener('fullscreenchange', function () { if (S.started && !S.submitting && !inFs()) leftWindow('fs_exit', 'left full screen'); });
+  ['copy', 'cut', 'paste'].forEach(function (n) {
+    document.addEventListener(n, function (e) {
+      if (S.started && !S.submitting) { e.preventDefault(); logEvent(n, ''); toast(n.charAt(0).toUpperCase() + n.slice(1) + ' is disabled during the test.'); }
+    });
+  });
+  document.addEventListener('contextmenu', function (e) { if (S.started && !S.submitting) { e.preventDefault(); logEvent('right_click', ''); } });
+  document.addEventListener('keydown', function (e) {
+    if (!S.started || S.submitting) return;
+    var k = (e.key || '').toLowerCase(), c = e.ctrlKey || e.metaKey;
+    if ((c && ['c', 'v', 'x', 'a', 'p', 's', 'u'].indexOf(k) >= 0) || k === 'f12' || (c && e.shiftKey && ['i', 'j', 'c'].indexOf(k) >= 0)) {
+      e.preventDefault(); logEvent('key_blocked', (e.ctrlKey ? 'Ctrl+' : '') + (e.shiftKey ? 'Shift+' : '') + e.key); toast('This key is disabled during the test.');
+    }
+  });
+  document.addEventListener('keyup', function (e) { if (S.started && !S.submitting && e.key === 'PrintScreen') { logEvent('print_screen', ''); toast('Screenshots are not allowed.'); } });
+  window.addEventListener('beforeunload', function (e) {
+    if (!S.started || S.submitting) return;
+    try {
+      navigator.sendBeacon(API, new Blob([JSON.stringify({ action: 'save', email: S.email, token: S.token, answers: S.ans,
+        events: S.events.concat([{ t: now(), type: 'page_close', d: '' }]), violations: S.vio })], { type: 'application/json' }));
+    } catch (x) {}
+    e.preventDefault(); e.returnValue = '';
+  });
+  window.addEventListener('online', function () { if (S.started && !S.submitting) saveNow(true); });
+})();
+</script>
+</body>
+</html>

@@ -155,6 +155,14 @@ def admin_page():
     return _html(get_page("admin", Config.N8N_ADMIN_PATH))
 
 
+@bp.get("/bull-assessment-summary")
+def summary_page():
+    """One-candidate result graphs, linked from the results sheet. Needs an admin sign-in."""
+    if not admin_ip_allowed():
+        return Response("Forbidden", status=403)
+    return _html(_local_page("summary"))
+
+
 @bp.post("/bull-assessment-api")
 def assessment_api():
     raw = request.get_data()

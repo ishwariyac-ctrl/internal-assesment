@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Candidate summary - Bull Machines</title>
+<style>
+:root{--red:#c8102e;--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--bg:#f5f6f8;--ok:#15803d;--bad:#b91c1c;--warn:#b45309;--track:#eceef2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.45}
+header{background:#111827;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 14px}
+header img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+header .t{font-weight:600;flex:1}
+main{max-width:900px;margin:18px auto;padding:0 12px 24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 12px}
+.mut{color:var(--mut)}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input{width:100%;padding:11px 12px;border:1px solid #d1d5db;border-radius:8px;font-size:16px;font-family:inherit}
+.btn{border:0;border-radius:8px;padding:11px 18px;min-height:44px;font-size:15px;font-weight:600;cursor:pointer;background:var(--red);color:#fff;font-family:inherit}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #d1d5db}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px;display:none}
+.msg.err{display:block;background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+.msg.ok{display:block;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-left:4px solid #9ca3af;border-radius:10px;padding:10px 12px}
+.kpi .k{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.kpi .v{font-size:22px;font-weight:700;margin-top:2px}
+.kpi.g{border-left-color:var(--ok)}.kpi.r{border-left-color:var(--bad)}.kpi.b{border-left-color:#1d4ed8}
+.bar{display:grid;grid-template-columns:150px 1fr 150px;gap:10px;align-items:center;margin:12px 0}
+.bar .lb{font-weight:600}
+.bar .trk{position:relative;height:22px;background:var(--track);border-radius:6px}
+.bar .fl{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:6px;min-width:2px}
+.bar .cut{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.bar .val{font-variant-numeric:tabular-nums;text-align:right;font-size:14px}
+.bar .val small{display:block;color:var(--mut)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:99px;background:#f3f4f6}
+.pill.p{background:#dcfce7;color:var(--ok)}.pill.f{background:#fee2e2;color:var(--bad)}.pill.n{background:#fef3c7;color:var(--warn)}
+.scale{position:relative;display:flex;height:26px;border-radius:6px;overflow:hidden;margin:26px 0 6px}
+.scale div{display:flex;align-items:center;justify-content:center;font-size:11px;color:#374151}
+.mark{position:absolute;top:-22px;transform:translateX(-50%);font-weight:700;font-size:13px}
+.mark:after{content:"";position:absolute;left:50%;top:18px;width:2px;height:42px;background:var(--ink);transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.note{font-size:12px;color:var(--mut);margin-top:6px}
+.hide{display:none!important}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,1fr)}.bar{grid-template-columns:1fr;gap:4px}.bar .val{text-align:left}main{padding:0 8px 24px}h1{font-size:19px}}
+@media print{header .r,.noprint{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><img src="data:image/png;base64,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" alt="Bull Machines"><div class="t">Candidate summary</div></header>
+<main>
+<section id="sLogin" class="card hide">
+  <h2>Admin sign-in</h2>
+  <div class="mut">This page shows a candidate's results, so it needs an admin email ID and OTP.</div>
+  <label for="lEmail">Admin email ID</label><input id="lEmail" type="email" autocomplete="email">
+  <div id="otpW" class="hide"><label for="lOtp">6-digit OTP</label><input id="lOtp" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code"></div>
+  <div class="row" style="margin-top:14px"><button class="btn" id="bSend">Send OTP</button><button class="btn hide" id="bVerify">Verify</button></div>
+  <div class="msg" id="mLogin"></div>
+</section>
+<section id="sView" class="hide">
+  <div class="card">
+    <h1 id="cName"></h1>
+    <div class="mut" id="cMeta"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="row noprint"><button class="btn sec" onclick="window.print()">Print / save as PDF</button></div>
+  </div>
+  <div class="card"><h2>Score by test</h2><div id="tests"></div><div class="note" id="testNote"></div></div>
+  <div class="card" id="mindCard"><h2>Mindset Quiz</h2><div id="mind"></div></div>
+  <div class="card" id="secCard"><h2>Section-wise score</h2><div id="secs"></div></div>
+</section>
+<div class="msg" id="mTop"></div>
+</main>
+<script>
+(function(){
+  'use strict';
+  var API = location.pathname.replace(/\/[^\/]*$/, '') + '/bull-assessment-api';
+  var $ = function(i){return document.getElementById(i)};
+  var KEY = 'bma_summary_token';
+  var email = new URLSearchParams(location.search).get('e') || '';
+  var token = ''; try { token = localStorage.getItem(KEY) || ''; } catch (e) {}
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function note(id, t, good){ var e = $(id); e.className = 'msg ' + (t ? (good ? 'ok' : 'err') : ''); e.textContent = t || ''; }
+  function call(b){ return fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(b)}).then(function(r){return r.json()}); }
+  function fmtDate(ms){ return ms ? new Date(ms).toLocaleString() : '-'; }
+
+  function load(){
+    if (!email) { $('sLogin').classList.add('hide'); return note('mTop', 'No candidate was given in the link.'); }
+    if (!token) return needLogin();
+    call({action:'admin_summary', token: token, target: email}).then(function(r){
+      if (!r.ok && r.code === 'auth') { token = ''; try { localStorage.removeItem(KEY); } catch (e) {} return needLogin(); }
+      if (!r.ok) { $('sLogin').classList.add('hide'); return note('mTop', r.msg || 'Could not load the summary.'); }
+      draw(r);
+    }).catch(function(){ note('mTop', 'Network error. Please refresh.'); });
+  }
+  function needLogin(){ $('sView').classList.add('hide'); $('sLogin').classList.remove('hide'); }
+
+  $('bSend').onclick = function(){
+    var e = $('lEmail').value.trim().toLowerCase(); if (!e) return;
+    $('bSend').disabled = true;
+    call({action:'admin_request_otp', email: e}).then(function(r){
+      $('bSend').disabled = false; note('mLogin', r.msg, r.ok);
+      if (r.ok) { $('otpW').classList.remove('hide'); $('bVerify').classList.remove('hide'); $('lOtp').focus(); }
+    }).catch(function(){ $('bSend').disabled = false; note('mLogin', 'Network error.'); });
+  };
+  $('bVerify').onclick = function(){
+    call({action:'admin_verify_otp', email: $('lEmail').value.trim().toLowerCase(), otp: $('lOtp').value}).then(function(r){
+      if (!r.ok) return note('mLogin', r.msg || 'Verification failed.');
+      token = r.token; try { localStorage.setItem(KEY, token); } catch (e) {}
+      $('sLogin').classList.add('hide'); load();
+    });
+  };
+
+  function pill(res){
+    var cls = res === 'Pass' ? 'p' : res === 'Fail' ? 'f' : 'n';
+    return el('span', 'pill ' + cls, res || '');
+  }
+  function bar(label, pct, valMain, valSub, cutoff, resultText){
+    var d = el('div', 'bar'); d.appendChild(el('div', 'lb', label));
+    var t = el('div', 'trk'); var f = el('div', 'fl'); f.style.width = Math.max(0, Math.min(100, pct)) + '%'; t.appendChild(f);
+    if (cutoff != null) { var c = el('div', 'cut'); c.style.left = cutoff + '%'; c.title = 'Cut-off ' + cutoff + '%'; t.appendChild(c); }
+    t.setAttribute('role', 'img'); t.setAttribute('aria-label', label + ' ' + valMain + ' ' + valSub);
+    d.appendChild(t);
+    var v = el('div', 'val'); v.appendChild(document.createTextNode(valMain)); var s = el('small', null, valSub); if (resultText) { s.textContent = valSub + ' '; s.appendChild(pill(resultText)); } v.appendChild(s);
+    d.appendChild(v); return d;
+  }
+  function draw(r){
+    var c = r.candidate, cut = Number(r.cutoff_pct);
+    $('sLogin').classList.add('hide'); $('sView').classList.remove('hide'); note('mTop', '');
+    $('cName').textContent = c.name || c.email;
+    $('cMeta').textContent = [c.email, c.phone || 'no phone', 'Started ' + fmtDate(c.start_ms), c.status === 'submitted' ? 'Last submitted ' + fmtDate(c.submitted_ms) : 'In progress'].join(' \u00b7 ');
+    var k = $('kpis'); k.innerHTML = '';
+    var good = c.result === 'Pass', bad = c.result === 'Fail';
+    [['Overall', c.max_score ? c.pct + '%' : '-', good ? 'g' : bad ? 'r' : 'b'], ['Score', c.max_score ? c.score + ' / ' + c.max_score : '-', good ? 'g' : bad ? 'r' : 'b'],
+     ['Result', c.result || '-', good ? 'g' : bad ? 'r' : 'b'], ['Window left', String(c.violations || 0), (c.violations || 0) > 0 ? 'r' : 'g']].forEach(function(x){
+      var d = el('div', 'kpi ' + x[2]); d.appendChild(el('div', 'k', x[0])); d.appendChild(el('div', 'v', x[1])); k.appendChild(d);
+    });
+    var stages = c.stages || [], T = $('tests'); T.innerHTML = '';
+    var marked = stages.filter(function(s){ return s.kind !== 'mindset'; });
+    marked.forEach(function(s){
+      T.appendChild(bar(s.name, s.pct, s.score + ' / ' + s.max_score, s.pct + '%', cut, s.result));
+    });
+    if (!marked.length) T.appendChild(el('div', 'mut', 'No marked test has been submitted yet.'));
+    $('testNote').textContent = 'The black line marks the cut-off (' + cut + '%). Technical branch: ' + (marked.filter(function(s){return s.round === 'technical'}).map(function(s){return s.name}).join(', ') || 'not attempted') + '.';
+    // Mindset
+    var ms = stages.filter(function(s){ return s.kind === 'mindset'; })[0], M = $('mind'); M.innerHTML = '';
+    if (!ms) { M.appendChild(el('div', 'mut', 'Mindset Quiz not taken yet.')); }
+    else {
+      var bands = r.mindset_bands.slice().reverse(), edges = [0, 21, 34, 45, 61], cols = ['#fca5a5', '#fcd9a8', '#c7e3c4', '#86c98a'];
+      var sc = el('div', 'scale');
+      bands.forEach(function(b, i){ var seg = el('div', null, ''); seg.style.width = ((edges[i + 1] - edges[i]) / 61 * 100) + '%'; seg.style.background = cols[i]; seg.textContent = edges[i] + '-' + (edges[i + 1] - 1); sc.appendChild(seg); });
+      var mk = el('div', 'mark', String(ms.score)); mk.style.left = (ms.score / 61 * 100) + '%'; sc.appendChild(mk);
+      M.appendChild(sc);
+      var lg = el('div', 'legend'); bands.forEach(function(b, i){ var s = el('span'); var sw = el('i'); sw.style.background = cols[i]; s.appendChild(sw); s.appendChild(document.createTextNode(b.label)); lg.appendChild(s); });
+      M.appendChild(lg);
+      M.appendChild(el('p', null, 'Score ' + ms.score + ' of ' + ms.max_score + ': ' + ms.result + '.'));
+      M.appendChild(el('div', 'note', 'The Mindset Quiz has no pass mark and is not part of the overall score.'));
+    }
+    // Sections
+    var S = $('secs'); S.innerHTML = '';
+    Object.keys(c.sections || {}).filter(function(n){ return n !== 'Mindset'; }).forEach(function(n){
+      var s = c.sections[n]; S.appendChild(bar(n, s.pct, s.score + ' / ' + s.max, s.pct + '%', null, ''));
+    });
+    if (!S.children.length) S.appendChild(el('div', 'mut', 'No section data yet.'));
+  }
+  load();
+})();
+</script>
+</body>
+</html>

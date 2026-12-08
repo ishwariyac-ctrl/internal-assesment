@@ -43,8 +43,12 @@ class Config:
     DB_PATH = os.getenv("DB_PATH", "").strip() or str(Path(DATA_DIR) / "assessment.db")
     # Admins created at first start (comma separated). More can be added in the admin console.
     ADMIN_EMAILS = [x.lower() for x in _list("ADMIN_EMAILS")]
+    # Anyone with a mail ID in these domains can sign in (OTP to their mailbox) as a read-only Viewer.
+    ADMIN_DOMAINS = [x.lower().lstrip("@") for x in (_list("ADMIN_DOMAINS") or ["bullmachine.com"])]
+    REQUIRE_CAMERA = _bool("REQUIRE_CAMERA", True)
     # Load 8 sample questions into an empty bank (for testing only)
-    SEED_SAMPLE_QUESTIONS = _bool("SEED_SAMPLE_QUESTIONS", False)
+    SEED_SAMPLE_QUESTIONS = _bool("SEED_SAMPLE_QUESTIONS", False)   # placeholder Aptitude questions
+    SEED_QUESTION_BANK = _bool("SEED_QUESTION_BANK", True)          # HR question bank, loaded into an empty database
     # DEVELOPMENT ONLY: every OTP is this value and mail may be off. Must be blank on a server.
     DEV_FIXED_OTP = os.getenv("DEV_FIXED_OTP", "").strip()
 
@@ -92,6 +96,15 @@ class Config:
     # Simple per-IP limit on OTP requests (per worker process); 0 disables
     OTP_LIMIT_PER_WINDOW = _int("OTP_LIMIT_PER_WINDOW", 10)
     OTP_WINDOW_SECONDS = _int("OTP_WINDOW_SECONDS", 600)
+
+    # Google Sheet results feed: the Apps Script web-app URL (deploy/google_sheet_webhook.gs) and its shared
+    # secret. Blank URL = feature off. PUBLIC_BASE_URL is used for the "Summary" links written to the sheet.
+    SHEET_WEBHOOK_URL = os.getenv("SHEET_WEBHOOK_URL", "").strip()
+    SHEET_WEBHOOK_SECRET = os.getenv("SHEET_WEBHOOK_SECRET", "").strip()
+    # Results workbook kept up to date on this server after every submitted test (blank = off).
+    # Relative paths are inside the project folder. Close the file in Excel if an update is skipped.
+    RESULTS_XLSX = os.getenv("RESULTS_XLSX", "results/candidate_results.xlsx").strip()
+    PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "http://127.0.0.1:8080").strip().rstrip("/")
 
     LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO").upper()
 

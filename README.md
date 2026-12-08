@@ -28,6 +28,25 @@ API actions:
 - Candidate: `config`, `request_otp`, `verify_otp`, `save`, `submit`
 - Admin: `admin_request_otp`, `admin_verify_otp`, `admin_data`, `admin_grade`, `admin_set_shortlist`, `admin_reset_candidate`, `admin_toggle_question`, `admin_upload_questions`, `admin_save_settings`, `admin_add_admin`, `admin_remove_admin`
 
+## Candidate journey (local backend)
+
+Sign in with email OTP, then a menu with two rounds:
+
+| Menu item | What happens |
+|---|---|
+| **Round 1** | Aptitude, then Mindset Quiz, then GK Quiz, one after another. Each test has its own timer and starts when the candidate presses Start. After the GK Quiz: "Thank you for attending". |
+| **Technical Round** | The candidate picks Mechanical, Electrical or Electronics and gets that branch's questions only. The branch cannot be changed once started. |
+
+Each round can be attended once per email ID, in either order. The pages fit desktop and phone screens.
+
+Each test draws its questions from the question-bank **section** of the same name. Section names must match exactly: `Aptitude`, `Mindset`, `General Knowledge`, `Technical - Mechanical`, `Technical - Electrical`, `Technical - Electronics`.
+
+- The HR question bank (Mechanical 25, Electrical 50, Electronics 25, Mindset 20, GK 25) is loaded into an empty database (`SEED_QUESTION_BANK=true`). Source: `app/question_bank.py`.
+- **Aptitude has no HR paper yet.** `SEED_SAMPLE_QUESTIONS=true` loads 5 placeholder questions (`updated_by = sample`). Replace them by uploading the real paper with section `Aptitude`, then set `SEED_SAMPLE_QUESTIONS=false`.
+- **Mindset Quiz** uses question type `scale`: `answer` holds the points for each option in order (for example `3,2,1,0`). Maximum 60. Bands: 45-60 Strong Growth, 34-44 Growth with some Fixed ideas, 21-33 Fixed with some Growth ideas, 0-20 Strong Fixed. It has no pass mark and is left out of the candidate's overall score and percentage.
+- Duration and number of questions per test are set in the admin console, Test settings (0 questions = every active question of the section). The timings in `STAGE_DEFAULTS` (`app/backend.py`) are placeholders until HR confirms them.
+- Questions whose options refer to other options ("All of the above", "Both A and C") are loaded with option shuffling off.
+
 ## Assessment rules (local backend)
 
 These rules are implemented in `app/backend.py`. **HR must confirm them before go-live.**
