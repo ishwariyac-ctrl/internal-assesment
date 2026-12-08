@@ -1,0 +1,13 @@
+services:
+  bull-assessment:
+    build: .
+    container_name: bull-assessment-gateway
+    env_file: .env
+    environment:
+      BIND: 0.0.0.0:8000
+      FORWARDED_ALLOW_IPS: "*"
+    ports:
+      - "127.0.0.1:8000:8000"   # nginx on the host proxies to this
+    volumes:
+      - ./data:/app/data        # database and backups live on the host, survive rebuilds
+    restart: unless-stopped

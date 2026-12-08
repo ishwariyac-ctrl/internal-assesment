@@ -1,0 +1,22 @@
+# systemd unit - copy to /etc/systemd/system/bull-assessment.service
+[Unit]
+Description=Bull Online Assessment
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=bullapp
+Group=bullapp
+WorkingDirectory=/opt/bull-assessment-gateway
+EnvironmentFile=/opt/bull-assessment-gateway/.env
+ExecStart=/opt/bull-assessment-gateway/.venv/bin/gunicorn -c gunicorn.conf.py wsgi:app
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/opt/bull-assessment-gateway/data
+
+[Install]
+WantedBy=multi-user.target
